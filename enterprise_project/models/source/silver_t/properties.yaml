@@ -1,0 +1,43 @@
+models:
+  - name: products_t
+    description: "This table contains the products data from the source system."
+    columns:
+      - name: product_id
+        description: "The unique identifier for each product."
+        datatests: 
+          - not_null
+          - config:
+                where: "price > 0"
+      - name: product_name
+        description: "The name of the product."
+      - name: category
+        description: "The category to which the product belongs."
+      - name: price
+        description: "The price of the product."
+        datatests: 
+          - greater_than: 0
+      - name: is_active
+        description: "Indicates whether the product is active or not."
+      - name: updated_timestamp
+        description: "The timestamp when the product record was last updated."
+
+  - name: orders_t
+    description: "This table contains the orders data from the source system."
+    columns:
+      - name: order_id
+        description: "The unique identifier for each order."
+        datatests: 
+          - not_null
+          - unique
+      - name: customer_id
+        description: "The unique identifier for the customer who placed the order."
+      - name: order_date
+        description: "The date when the order was placed."
+      - name: total_amount
+        description: "The total amount of the order."
+        datatests: 
+          - greater_than_or_equal_to: 0
+      - name: is_active
+        description: "Indicates whether the order is active or not."
+      - name: updated_timestamp
+        description: "The timestamp when the order record was last updated."

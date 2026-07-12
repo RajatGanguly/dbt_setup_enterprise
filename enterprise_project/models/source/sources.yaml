@@ -1,0 +1,11 @@
+sources:
+  - name: enterprise_databricks
+    database: enterprise
+    schema: bronze
+    tables:
+      - name: customers
+      - name: orders
+      - name: order_items
+      - name: products
+      - name: stores
+      - name: employees
